@@ -52,11 +52,16 @@ const layout = t.layout === 'split' ? 'split' : 'square';
 .tk-no:hover{color:#FFB71B}
 .tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tk.is-done .tk-form,.tk.is-done .tk-no{display:none}
-.tk--square .tk-card{display:flex;flex-direction:column;justify-content:flex-end;width:min(620px,100%);aspect-ratio:1 / 1}
+.tk--square .tk-card{display:flex;flex-direction:column;justify-content:center;width:min(620px,100%);aspect-ratio:1 / 1}
 .tk--square .tk-media{position:absolute;inset:0;min-height:0}
-.tk--square .tk-media::after{background:linear-gradient(to bottom,rgba(12,34,25,0) 22%,rgba(12,34,25,.5) 44%,rgba(12,34,25,.9) 62%,#0C2219 86%)}
-.tk--square .tk-body{padding:28px 36px 22px;gap:12px}
-.tk--square .tk-h{font-size:48px}
+.tk--square .tk-media::after{background:rgba(24,86,64,.25)}
+.tk--square .tk-body{padding:40px 44px;gap:14px;align-items:center;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.tk--square .tk-h{font-size:56px}
+.tk--square .tk-sub{max-width:420px;color:#F7F4EC}
+.tk--square .tk-form{width:100%;max-width:460px}
+.tk--square .tk-form input,.tk--square .tk-form button{box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.tk--square .tk-foot{flex-direction:column;gap:0;margin-top:0}
+.tk--square .tk-status,.tk--square .tk-no,.tk--square .tk-eyebrow{color:#F7F4EC}
 .tk.is-done .tk-status{font-size:16px;font-weight:600;color:#FFB71B}
 html.tk-lock{overflow:hidden}
 @media (max-width:760px){
@@ -70,9 +75,8 @@ html.tk-lock{overflow:hidden}
 .tk-form button{width:100%}
 .tk--square .tk-card{aspect-ratio:auto;min-height:min(640px,calc(100vh - 24px))}
 .tk--square .tk-media{height:auto}
-.tk--square .tk-media::after{background:linear-gradient(to bottom,rgba(12,34,25,0) 18%,rgba(12,34,25,.6) 40%,rgba(12,34,25,.92) 55%,#0C2219 75%)}
-.tk--square .tk-body{padding:20px 22px 14px}
-.tk--square .tk-h{font-size:40px}
+.tk--square .tk-body{padding:28px 22px 18px}
+.tk--square .tk-h{font-size:42px}
 }
 @media (prefers-reduced-motion:reduce){.tk-scrim,.tk-card{transition:none}}
 </style>
