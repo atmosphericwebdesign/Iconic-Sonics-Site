@@ -34,7 +34,11 @@
     "time": "5 to 7 PM",
     "venue": "Queen Anne Beer Hall",
     "city": "Seattle",
-    "description": "Presented in partnership with No-Li Brewhouse and The Hall Group, with support from Swinomish Casino & Lodge, Thunder Road Guitars and others. The Lenny Wilkens Foundation is our charity champion for the night.",
-    "rsvp": ""
+    "description": "With support from Swinomish Casino & Lodge, Thunder Road Guitars and others. The Lenny Wilkens Foundation is our charity champion for the night.",
+    "rsvp": "",
+    "presentedBy": [
+      "no-li",
+      "hall-group"
+    ]
   }
 }

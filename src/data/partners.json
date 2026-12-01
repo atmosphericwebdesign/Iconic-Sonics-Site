@@ -9,7 +9,8 @@
     "type": "[Sponsorship type]",
     "url": "#",
     "story": "Spokane-born craft brewery with deep Pacific Northwest roots. A proud partner of Iconic Sonics, bringing beer, basketball and community together through content and live events.",
-    "presents": true
+    "presents": true,
+    "eventLogoWidth": 104
   },
   {
     "id": "hunts",
@@ -42,7 +43,8 @@
     "since": "[Year]",
     "type": "[Sponsorship type]",
     "url": "#",
-    "story": "A Seattle hospitality group bringing people together through food, drink, sports and entertainment. A longtime Iconic Sonics partner and host of fan experiences at Queen Anne Beerhall."
+    "story": "A Seattle hospitality group bringing people together through food, drink, sports and entertainment. A longtime Iconic Sonics partner and host of fan experiences at Queen Anne Beerhall.",
+    "eventLogoWidth": 58
   },
   {
     "id": "edgewater",

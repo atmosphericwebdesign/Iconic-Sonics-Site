@@ -6,6 +6,7 @@ import VideoCard from '../components/VideoCard.astro';
 import Join from '../components/Join.astro';
 import { site, featured, episodes, guests, videos, partners, news, newsByline } from '../lib/content.js';
 const ev = site.event;
+const evPresenters = (ev.presentedBy || []).map((id) => partners.find((p) => p.id === id)).filter(Boolean);
 const homeNews = news.slice(0, 3);
 import '../styles/home.css';
 const presenter = partners.find((p) => p.presents);
@@ -114,7 +115,16 @@ const jsonLd = { '@type': 'PodcastSeries', name: 'Iconic Sonics', url: site.url,
 </div>
 <div class="split" style="display: flex; gap: 48px; align-items: flex-start">
 <article style="flex: 3 1 0; min-width: 0; display: flex; background: #F7F4EC; border-radius: 4px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.25)" class="split">
-<div class="ph" style="flex: 1 1 0; min-height: 300px; position: relative; background: #E3DED2"><span style="position: absolute; left: 16px; top: 14px; background: #FFB71B; color: #14231C; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px">Next up</span><span style="position: absolute; left: 16px; bottom: 14px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #4A5A52">[Photo: past Iconic Sonics gathering]</span></div>
+<div class="ph" style="flex: 1 1 0; min-height: 300px; position: relative; background: #E3DED2"><span style="position: absolute; left: 16px; top: 14px; background: #FFB71B; color: #14231C; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px">Next up</span><span style="position: absolute; left: 16px; right: 16px; top: 42%; text-align: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #4A5A52">[Photo: past Iconic Sonics gathering]</span>
+{evPresenters.length > 0 && (
+<div class="ev-presenters" style="position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(247,244,236,.95); border-radius: 4px; padding: 12px 14px 14px; box-shadow: 0 6px 18px rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; gap: 10px">
+<span style="font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #185640">Presented by</span>
+<div style="display: flex; align-items: center; justify-content: center; gap: 18px">
+{evPresenters.map((p, i) => (<>{i > 0 && <span aria-hidden="true" style="width: 1px; align-self: stretch; background: rgba(20,35,28,.2)"></span>}<a href={`/partners/#${p.id}`} style="display: block"><img src={p.logo} alt={p.name} loading="lazy" style={`display: block; width: ${p.eventLogoWidth || 90}px; max-height: 44px; height: auto; object-fit: contain`}></a></>))}
+</div>
+</div>
+)}
+</div>
 <div style="flex: 1.1 1 0; min-width: 0; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
 <span class="event-date" style="font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-weight: 900; font-size: 72px; line-height: 1; color: #185640">{ev.dateShort}</span>
 <h3 style="margin: 0; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.1">{ev.title}</h3>
