@@ -4,7 +4,9 @@ import EpisodeCard from '../components/EpisodeCard.astro';
 import GuestCard from '../components/GuestCard.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Join from '../components/Join.astro';
-import { site, featured, episodes, guests, videos, partners } from '../lib/content.js';
+import { site, featured, episodes, guests, videos, partners, news, newsByline } from '../lib/content.js';
+const ev = site.event;
+const homeNews = news.slice(0, 3);
 import '../styles/home.css';
 const presenter = partners.find((p) => p.presents);
 const heroMeta = ['Iconic Sonics', featured.numberText, featured.durationText].filter(Boolean).join(' · ');
@@ -92,21 +94,13 @@ const jsonLd = { '@type': 'PodcastSeries', name: 'Iconic Sonics', url: site.url,
 <h2 style="margin: 0; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -.01em">Sonics News</h2>
 <a href="/news/" style="font-weight: 600; font-size: 17px; white-space: nowrap">All news</a>
 </div>
-<article style="padding: 22px 0; border-bottom: 1px solid rgba(20,35,28,.14)">
-<p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4A5A52">Story</p>
-<h3 style="margin: 0 0 8px; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.25"><a href="#" class="hl">[Original story headline]</a></h3>
-<p style="margin: 0; font-size: 13px; color: #4A5A52">By [Author] · [Date]</p>
+{homeNews.map((n, i) => (
+<article style={`padding: 22px 0;${i < homeNews.length - 1 ? ' border-bottom: 1px solid rgba(20,35,28,.14)' : ''}`}>
+<p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4A5A52">{n.type}</p>
+<h3 style="margin: 0 0 8px; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.25"><a href={n.url} target="_blank" rel="noopener" class="hl">{n.title}</a></h3>
+<p style="margin: 0; font-size: 13px; color: #4A5A52">{newsByline(n)}</p>
 </article>
-<article style="padding: 22px 0; border-bottom: 1px solid rgba(20,35,28,.14)">
-<p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4A5A52">News</p>
-<h3 style="margin: 0 0 8px; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.25"><a href="#" class="hl">[Sonics news headline]</a></h3>
-<p style="margin: 0; font-size: 13px; color: #4A5A52">By [Author] · [Date]</p>
-</article>
-<article style="padding: 22px 0">
-<p style="margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #4A5A52">Story</p>
-<h3 style="margin: 0 0 8px; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.25"><a href="#" class="hl">[Original story headline]</a></h3>
-<p style="margin: 0; font-size: 13px; color: #4A5A52">By [Author] · [Date]</p>
-</article>
+))}
 </div>
 </div>
 </section>
@@ -122,11 +116,11 @@ const jsonLd = { '@type': 'PodcastSeries', name: 'Iconic Sonics', url: site.url,
 <article style="flex: 3 1 0; min-width: 0; display: flex; background: #F7F4EC; border-radius: 4px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.25)" class="split">
 <div class="ph" style="flex: 1 1 0; min-height: 300px; position: relative; background: #E3DED2"><span style="position: absolute; left: 16px; top: 14px; background: #FFB71B; color: #14231C; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px">Next up</span><span style="position: absolute; left: 16px; bottom: 14px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #4A5A52">[Photo: past Iconic Sonics gathering]</span></div>
 <div style="flex: 1.1 1 0; min-width: 0; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
-<span class="event-date" style="font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-weight: 900; font-size: 72px; line-height: 1; color: #185640">Dec 11</span>
-<h3 style="margin: 0; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.1">The Iconic Sonics Holiday Gathering</h3>
-<p style="margin: 0; font-size: 14px; color: #3E4F47">[Time] · [Venue], Seattle</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4F47">[A sentence about the night: who will be there, what to expect, and who it's for.]</p>
-<div style="margin-top: 6px"><a href="#" class="btn-gold" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; background: #FFB71B; color: #14231C; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 2px">RSVP</a></div>
+<span class="event-date" style="font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-weight: 900; font-size: 72px; line-height: 1; color: #185640">{ev.dateShort}</span>
+<h3 style="margin: 0; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.1">{ev.title}</h3>
+<p style="margin: 0; font-size: 14px; font-weight: 600; color: #14231C">{ev.time} · {ev.venue}, {ev.city}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4F47">{ev.description}</p>
+<div style="margin-top: 6px"><a href={ev.rsvp || '#'} class="btn-gold" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; background: #FFB71B; color: #14231C; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 2px">RSVP</a></div>
 </div>
 </article>
 <aside aria-labelledby="ev-more-h" style="flex: 2 1 0; min-width: 0; background: #F7F4EC; border-radius: 4px; padding: 24px 28px 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25)">

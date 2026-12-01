@@ -1,0 +1,35 @@
+{
+  "_help": "Newest first is automatic. type: News (outside reporting) or Story (Iconic Sonics original). Links open in a new tab.",
+  "items": [
+    {
+      "type": "Story",
+      "topic": "Legends",
+      "title": "Shawn Kemp Turns 57 and Lands on the Hall of Fame Ballot",
+      "summary": "Iconic Sonics marks the Reign Man's birthday and his first appearance on the Naismith Hall of Fame ballot, with the case behind our nomination.",
+      "author": "Iconic Sonics",
+      "source": "Substack",
+      "date": "2026-11-30",
+      "url": "https://substack.com/@iconicsonics/note/c-400730170"
+    },
+    {
+      "type": "News",
+      "topic": "Expansion",
+      "title": "Jamal Crawford says NBA's potential return to Seattle 'feels different' this time",
+      "summary": "Crawford, who is advising the Seattle bid led by Kraken owner Samantha Holloway, says this push to bring back the Sonics feels different from past attempts.",
+      "author": "Ramona Shelburne",
+      "source": "ESPN",
+      "date": "2026-11-06",
+      "url": "https://www.espn.com/nba/story/_/id/50398268/jamal-crawford-advising-lead-bidders-seattle-nba-expansion-attempt"
+    },
+    {
+      "type": "News",
+      "topic": "Expansion",
+      "title": "Gov. Ferguson talks Sonics' possible return with NBA commissioner Adam Silver",
+      "summary": "Washington's governor spoke with Silver as the league weighs Seattle and Las Vegas, with One Roof Sports and Entertainment leading Seattle's bid.",
+      "author": "Chris Daniels",
+      "source": "KOMO News",
+      "date": "2026-11-05",
+      "url": "https://komonews.com/news/local/bob-ferguson-seattle-supersonics-national-basketball-association-nba-professional-sports-expansion-one-roof-sports-entertainment-kraken-majority-owner-samantha-holloway"
+    }
+  ]
+}

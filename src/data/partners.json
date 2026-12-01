@@ -8,7 +8,7 @@
     "since": "[Year]",
     "type": "[Sponsorship type]",
     "url": "#",
-    "story": "[Sponsorship story, 2 to 4 sentences: how No-Li Brewhouse and Iconic Sonics came together, what they support (episodes, events, the community), and why bringing the Sonics back matters to them.]",
+    "story": "Spokane-born craft brewery with deep Pacific Northwest roots. A proud partner of Iconic Sonics, bringing beer, basketball and community together through content and live events.",
     "presents": true
   },
   {
@@ -20,18 +20,7 @@
     "since": "[Year]",
     "type": "[Sponsorship type]",
     "url": "#",
-    "story": "[Sponsorship story, 2 to 4 sentences: how Hunt's Services and Iconic Sonics came together, what they support (episodes, events, the community), and why bringing the Sonics back matters to them.]"
-  },
-  {
-    "id": "edgewater",
-    "name": "The Edgewater Hotel",
-    "logo": "/assets/edgewater-logo.png",
-    "logoWidth": 260,
-    "cardLogoWidth": 190,
-    "since": "[Year]",
-    "type": "[Sponsorship type]",
-    "url": "#",
-    "story": "[Sponsorship story, 2 to 4 sentences: how The Edgewater Hotel and Iconic Sonics came together, what they support (episodes, events, the community), and why bringing the Sonics back matters to them.]"
+    "story": "A trusted Puget Sound provider of plumbing, heating, cooling and electrical services. The Official Home Services Partner of Iconic Sonics."
   },
   {
     "id": "swinomish",
@@ -42,7 +31,40 @@
     "since": "[Year]",
     "type": "[Sponsorship type]",
     "url": "#",
-    "story": "[Sponsorship story, 2 to 4 sentences: how Swinomish Casino & Lodge and Iconic Sonics came together, what they support (episodes, events, the community), and why bringing the Sonics back matters to them.]"
+    "story": "A premier Pacific Northwest gaming, entertainment and hospitality destination. A longtime Iconic Sonics partner and host of signature events and podcast episodes featuring Sonics legends, including Shawn Kemp and Gary Payton."
+  },
+  {
+    "id": "hall-group",
+    "name": "The Hall Group",
+    "logo": "/assets/hall-group-logo.png",
+    "logoWidth": 190,
+    "cardLogoWidth": 110,
+    "since": "[Year]",
+    "type": "[Sponsorship type]",
+    "url": "#",
+    "story": "A Seattle hospitality group bringing people together through food, drink, sports and entertainment. A longtime Iconic Sonics partner and host of fan experiences at Queen Anne Beerhall."
+  },
+  {
+    "id": "edgewater",
+    "name": "The Edgewater Hotel",
+    "logo": "/assets/edgewater-logo.png",
+    "logoWidth": 260,
+    "cardLogoWidth": 190,
+    "since": "[Year]",
+    "type": "[Sponsorship type]",
+    "url": "#",
+    "story": "Seattle's iconic waterfront hotel and a longtime partner of Iconic Sonics, serving as a gathering place and home away from home for returning Sonics legends."
+  },
+  {
+    "id": "everett-3on3",
+    "name": "Everett 3v3",
+    "logo": "/assets/everett-3on3-logo.png",
+    "logoWidth": 150,
+    "cardLogoWidth": 90,
+    "since": "[Year]",
+    "type": "[Sponsorship type]",
+    "url": "#",
+    "story": "A community-driven basketball tournament celebrating grassroots hoops in the Pacific Northwest. Iconic Sonics proudly supports the event through storytelling, promotion and fan engagement."
   },
   {
     "id": "rise-above",
@@ -54,28 +76,6 @@
     "type": "[Sponsorship type]",
     "url": "#",
     "story": "[Sponsorship story, 2 to 4 sentences: how Rise Above and Iconic Sonics came together, what they support (episodes, events, the community), and why bringing the Sonics back matters to them.]"
-  },
-  {
-    "id": "everett-3on3",
-    "name": "Everett 3on3",
-    "logo": "/assets/everett-3on3-logo.png",
-    "logoWidth": 150,
-    "cardLogoWidth": 90,
-    "since": "[Year]",
-    "type": "[Sponsorship type]",
-    "url": "#",
-    "story": "[Sponsorship story, 2 to 4 sentences: how Everett 3on3 and Iconic Sonics came together, what they support (episodes, events, the community), and why bringing the Sonics back matters to them.]"
-  },
-  {
-    "id": "hall-group",
-    "name": "Hall Group",
-    "logo": "/assets/hall-group-logo.png",
-    "logoWidth": 190,
-    "cardLogoWidth": 110,
-    "since": "[Year]",
-    "type": "[Sponsorship type]",
-    "url": "#",
-    "story": "[Sponsorship story, 2 to 4 sentences: how Hall Group and Iconic Sonics came together, what they support (episodes, events, the community), and why bringing the Sonics back matters to them.]"
   },
   {
     "id": "epic-seats",

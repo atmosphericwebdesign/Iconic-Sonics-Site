@@ -6,6 +6,10 @@ import rawEpisodes from '../data/generated/episodes.json';
 import rawVideos from '../data/generated/videos.json';
 
 export { site, partners };
+import newsData from '../data/news.json';
+export const news = [...newsData.items].sort((a, b) => b.date.localeCompare(a.date));
+export const shortDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+export const newsByline = (n) => [n.author && n.source && n.author !== 'Iconic Sonics' ? `${n.author}, ${n.source}` : (n.author === 'Iconic Sonics' && n.source ? `Iconic Sonics on ${n.source}` : n.author || n.source), shortDate(n.date)].filter(Boolean).join(' · ');
 
 export const slugify = (s = '') =>
   s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')

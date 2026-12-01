@@ -4,6 +4,7 @@ body{margin:0}
 a{color:#185640}
 .hl{color:inherit;text-decoration:none}
 .hl{transition:color .15s}
+.news-tile{transition:background .2s}.news-tile:hover{background:#185640!important}
 a:not([class*="btn"]):not(.pill):not(.chip):not([style*="background"]){transition:color .15s}
 a:not([class*="btn"]):not(.pill):not(.chip):not([style*="background"]):hover{color:#FFB71B!important}
 a[style*="color: #FFB71B"]:not([class*="btn"]):not(.pill):not(.chip):not([style*="background"]):hover{color:#F4EEDF!important}
