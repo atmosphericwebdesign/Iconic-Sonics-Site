@@ -40,5 +40,8 @@
       "no-li",
       "hall-group"
     ]
+  },
+  "takeover": {
+    "layout": "square"
   }
 }

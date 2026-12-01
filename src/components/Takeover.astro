@@ -1,12 +1,13 @@
 ---
 import site from '../data/site.json';
 const t = site.takeover || {};
+const layout = t.layout === 'split' ? 'split' : 'square';
 ---
-<!-- Email takeover: shows once per visitor after a short delay or some scrolling. Add ?takeover=1 to any URL to preview it. -->
-<div id="takeover" class="tk" role="dialog" aria-modal="true" aria-labelledby="tk-h" hidden>
+<!-- Email takeover: shows once per visitor after a short delay or some scrolling. Add ?takeover=1 to any URL to preview it, or ?takeover=square / ?takeover=split to compare layouts. Layout is set in site.json (takeover.layout). -->
+<div id="takeover" class={`tk tk--${layout}`} role="dialog" aria-modal="true" aria-labelledby="tk-h" hidden>
 <div class="tk-scrim" data-tk-close></div>
 <div class="tk-card">
-<div class="tk-media" data-bg="/assets/takeover-bg.webp" aria-hidden="true"></div>
+<div class="tk-media" data-bg="/assets/takeover-bg-2.webp" aria-hidden="true"></div>
 <button type="button" class="tk-x" data-tk-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 <div class="tk-body">
 <p class="tk-eyebrow">{t.eyebrow || 'Iconic Sonics'}</p>
@@ -21,8 +22,10 @@ const t = site.takeover || {};
 <input id="tk-email" name="email" type="email" required autocomplete="email" placeholder="Your email address">
 <button type="submit" class="btn-gold">{t.button || "I'm in"}</button>
 </form>
+<div class="tk-foot">
 <p id="tk-status" class="tk-status" role="status" aria-live="polite">Free. Unsubscribe anytime.</p>
 <button type="button" class="tk-no" data-tk-close>No thanks</button>
+</div>
 </div>
 </div>
 </div>
@@ -44,10 +47,16 @@ const t = site.takeover || {};
 .tk-form input[type=email]{flex:1 1 auto;min-width:0;height:52px;box-sizing:border-box;border:0;border-radius:3px;padding:0 16px;font-size:16px;font-family:inherit;background:#F7F4EC;color:#14231C}
 .tk-form button{flex:0 0 auto;height:52px;padding:0 26px;border:0;border-radius:3px;background:#FFB71B;color:#14231C;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-family:inherit;cursor:pointer}
 .tk-status{margin:0;font-size:12.5px;color:rgba(247,244,236,.7)}
-.tk-no{align-self:flex-start;margin-top:0;background:none;border:0;padding:8px 0;font-family:inherit;font-size:13px;color:rgba(247,244,236,.7);cursor:pointer}
+.tk-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-2px}
+.tk-no{flex:0 0 auto;background:none;border:0;padding:8px 0;font-family:inherit;font-size:13px;color:rgba(247,244,236,.7);cursor:pointer}
 .tk-no:hover{color:#FFB71B}
 .tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .tk.is-done .tk-form,.tk.is-done .tk-no{display:none}
+.tk--square .tk-card{display:flex;flex-direction:column;justify-content:flex-end;width:min(620px,100%);aspect-ratio:1 / 1}
+.tk--square .tk-media{position:absolute;inset:0;min-height:0}
+.tk--square .tk-media::after{background:linear-gradient(to bottom,rgba(12,34,25,0) 22%,rgba(12,34,25,.5) 44%,rgba(12,34,25,.9) 62%,#0C2219 86%)}
+.tk--square .tk-body{padding:28px 36px 22px;gap:12px}
+.tk--square .tk-h{font-size:48px}
 .tk.is-done .tk-status{font-size:16px;font-weight:600;color:#FFB71B}
 html.tk-lock{overflow:hidden}
 @media (max-width:760px){
@@ -59,6 +68,11 @@ html.tk-lock{overflow:hidden}
 .tk-h{font-size:40px}
 .tk-form{flex-direction:column}
 .tk-form button{width:100%}
+.tk--square .tk-card{aspect-ratio:auto;min-height:min(640px,calc(100vh - 24px))}
+.tk--square .tk-media{height:auto}
+.tk--square .tk-media::after{background:linear-gradient(to bottom,rgba(12,34,25,0) 18%,rgba(12,34,25,.6) 40%,rgba(12,34,25,.92) 55%,#0C2219 75%)}
+.tk--square .tk-body{padding:20px 22px 14px}
+.tk--square .tk-h{font-size:40px}
 }
 @media (prefers-reduced-motion:reduce){.tk-scrim,.tk-card{transition:none}}
 </style>
@@ -67,7 +81,8 @@ html.tk-lock{overflow:hidden}
   var el = document.getElementById('takeover');
   if (!el) return;
   var KEY = 'is-takeover', DAYS = 14;
-  var force = /[?&]takeover=1/.test(location.search);
+  var m = location.search.match(/[?&]takeover=(\w+)/), force = !!m;
+  if (m && (m[1] === 'square' || m[1] === 'split')) { el.classList.remove('tk--square', 'tk--split'); el.classList.add('tk--' + m[1]); }
   function get() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   var s = get();
