@@ -10,7 +10,7 @@ const layout = t.layout === 'split' ? 'split' : 'square';
 <div class="tk-media" data-bg="/assets/takeover-bg-2.webp" aria-hidden="true"></div>
 <button type="button" class="tk-x" data-tk-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 <div class="tk-body">
-<p class="tk-eyebrow">{t.eyebrow || 'Iconic Sonics'}</p>
+<img class="tk-logo" src="/assets/iconic-sonics-logo.png" alt="Iconic Sonics" width="123" height="84">
 <h2 id="tk-h" class="tk-h">Join the <span>Iconic Sonics</span> community</h2>
 <p class="tk-sub">{t.sub || 'New episodes, event invites and the latest on the Sonics, straight to your inbox.'}</p>
 <form id="tk-form" class="tk-form" action="https://api.web3forms.com/submit" method="POST">
@@ -24,7 +24,6 @@ const layout = t.layout === 'split' ? 'split' : 'square';
 </form>
 <div class="tk-foot">
 <p id="tk-status" class="tk-status" role="status" aria-live="polite">Free. Unsubscribe anytime.</p>
-<button type="button" class="tk-no" data-tk-close>No thanks</button>
 </div>
 </div>
 </div>
@@ -39,7 +38,7 @@ const layout = t.layout === 'split' ? 'split' : 'square';
 .tk-x{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(12,34,25,.7);color:#F7F4EC;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .tk-x:hover{background:#FFB71B;color:#14231C}
 .tk-body{position:relative;z-index:1;padding:44px 40px 28px;display:flex;flex-direction:column;justify-content:center;gap:14px;color:#F7F4EC}
-.tk-eyebrow{margin:0;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FFB71B}
+.tk-logo{display:block;align-self:flex-start;height:84px;width:auto;margin-bottom:4px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.45))}
 .tk-h{margin:0;font-family:Gobold,Impact,'Arial Narrow',sans-serif;font-size:54px;font-weight:700;line-height:1.04;color:#F7F4EC}
 .tk-h span{color:#FFB71B;white-space:nowrap}
 .tk-sub{margin:0;font-size:16px;line-height:1.55;color:rgba(247,244,236,.86)}
@@ -47,11 +46,9 @@ const layout = t.layout === 'split' ? 'split' : 'square';
 .tk-form input[type=email]{flex:1 1 auto;min-width:0;height:52px;box-sizing:border-box;border:0;border-radius:3px;padding:0 16px;font-size:16px;font-family:inherit;background:#F7F4EC;color:#14231C}
 .tk-form button{flex:0 0 auto;height:52px;padding:0 26px;border:0;border-radius:3px;background:#FFB71B;color:#14231C;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-family:inherit;cursor:pointer}
 .tk-status{margin:0;font-size:12.5px;color:rgba(247,244,236,.7)}
-.tk-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:-2px}
-.tk-no{flex:0 0 auto;background:none;border:0;padding:8px 0;font-family:inherit;font-size:13px;color:rgba(247,244,236,.7);cursor:pointer}
-.tk-no:hover{color:#FFB71B}
+.tk-foot{display:flex;align-items:center;gap:12px;margin-top:-2px}
 .tk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tk.is-done .tk-form,.tk.is-done .tk-no{display:none}
+.tk.is-done .tk-form{display:none}
 .tk--square .tk-card{display:flex;flex-direction:column;justify-content:center;width:min(620px,100%);aspect-ratio:1 / 1}
 .tk--square .tk-media{position:absolute;inset:0;min-height:0}
 .tk--square .tk-media::after{background:rgba(24,86,64,.55)}
@@ -60,8 +57,9 @@ const layout = t.layout === 'split' ? 'split' : 'square';
 .tk--square .tk-sub{max-width:420px;color:#F7F4EC}
 .tk--square .tk-form{width:100%;max-width:460px}
 .tk--square .tk-form input,.tk--square .tk-form button{box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.tk--square .tk-foot{flex-direction:column;gap:0;margin-top:0}
-.tk--square .tk-status,.tk--square .tk-no,.tk--square .tk-eyebrow{color:#F7F4EC}
+.tk--square .tk-foot{justify-content:center;margin-top:0}
+.tk--square .tk-logo{height:100px;align-self:center}
+.tk--square .tk-status{color:#F7F4EC}
 .tk.is-done .tk-status{font-size:16px;font-weight:600;color:#FFB71B}
 html.tk-lock{overflow:hidden}
 @media (max-width:760px){
@@ -77,6 +75,7 @@ html.tk-lock{overflow:hidden}
 .tk--square .tk-media{height:auto}
 .tk--square .tk-body{padding:28px 22px 18px}
 .tk--square .tk-h{font-size:42px}
+.tk--square .tk-logo{height:84px}
 }
 @media (prefers-reduced-motion:reduce){.tk-scrim,.tk-card{transition:none}}
 </style>
