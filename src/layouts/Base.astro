@@ -1,5 +1,6 @@
 ---
 import site from '../data/site.json';
+import Takeover from '../components/Takeover.astro';
 interface Props { title?: string; description?: string; image?: string; jsonLd?: object; current?: string; preload?: string }
 const { title, description = site.description, image = '/assets/greenseattle-web.jpg', jsonLd, current, preload } = Astro.props;
 const pageTitle = title ? `${title} | Iconic Sonics` : 'Iconic Sonics | Podcast, Video and Stories on the Seattle SuperSonics';
@@ -176,5 +177,6 @@ const graph = { '@context': 'https://schema.org', '@graph': [org, ...(jsonLd ? [
 })();
 </script>
 
+<Takeover />
 </body>
 </html>

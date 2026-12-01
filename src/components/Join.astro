@@ -34,7 +34,7 @@ import site from '../data/site.json';
     fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d.success) { f.reset(); status.textContent = "You're in. Watch your inbox for the next episode."; }
+        if (d.success) { try { localStorage.setItem('is-takeover', JSON.stringify({ joined: true, t: Date.now() })); } catch (x) {} f.reset(); status.textContent = "You're in. Watch your inbox for the next episode."; }
         else { status.textContent = 'Something went wrong. Please try again.'; }
       })
       .catch(function () { status.textContent = 'Something went wrong. Please try again.'; })
