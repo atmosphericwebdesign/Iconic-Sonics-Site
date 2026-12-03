@@ -114,9 +114,9 @@ const jsonLd = { '@type': 'PodcastSeries', name: 'Iconic Sonics', url: site.url,
 <h2 id="ev-h" style="margin: 0; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 40px; font-weight: 700; letter-spacing: -.01em; color: #F7F4EC">Community &amp; Events</h2>
 <a href="#" style="font-weight: 600; font-size: 17px; white-space: nowrap; color: #FFB71B">All events</a>
 </div>
-<div class="split" style="display: flex; gap: 48px; align-items: flex-start">
-<article style="flex: 3 1 0; min-width: 0; display: flex; background: #F7F4EC; border-radius: 4px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.25)" class="split">
-<div class="ph ev-photo" style={`flex: 1 1 0; min-height: 300px; position: relative; overflow: hidden; background: ${ev.image ? '#113A2C' : '#E3DED2'}`}>{!ev.image && <span style="position: absolute; z-index: 2; left: 16px; top: 14px; background: #FFB71B; color: #14231C; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px">Next up</span>}{ev.image ? <a href={ev.image} target="_blank" rel="noopener" aria-label="View the full event poster" style="position: absolute; inset: 0; display: block"><img src={ev.image} alt={ev.imageAlt || ev.title} loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center top; display: block"></a> : <span style="position: absolute; left: 16px; right: 16px; top: 42%; text-align: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #4A5A52">[Photo: past Iconic Sonics gathering]</span>}
+<div class="split ev-stack" style="display: flex; flex-direction: column; gap: 24px">
+<article style="min-width: 0; display: flex; background: #F7F4EC; border-radius: 4px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.25)" class="split">
+<div class={`ph ev-photo${ev.image ? ' has-poster' : ''}`} style={`flex: 1 1 0; min-height: 300px; position: relative; overflow: hidden; background: ${ev.image ? '#113A2C' : '#E3DED2'}`}>{!ev.image && <span style="position: absolute; z-index: 2; left: 16px; top: 14px; background: #FFB71B; color: #14231C; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px">Next up</span>}{ev.image ? <a href={ev.image} target="_blank" rel="noopener" aria-label="View the full event poster" style="position: absolute; inset: 0; display: block"><img src={ev.image} alt={ev.imageAlt || ev.title} loading="lazy" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block"></a> : <span style="position: absolute; left: 16px; right: 16px; top: 42%; text-align: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #4A5A52">[Photo: past Iconic Sonics gathering]</span>}
 {evPresenters.length > 0 && (
 <div class="ev-presenters" style="position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(247,244,236,.95); border-radius: 4px; padding: 12px 14px 14px; box-shadow: 0 6px 18px rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; gap: 10px">
 <span style="font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #185640">Presented by</span>
@@ -135,14 +135,13 @@ const jsonLd = { '@type': 'PodcastSeries', name: 'Iconic Sonics', url: site.url,
 </div>
 <p style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; color: #14231C">{[ev.day, ev.time].filter(Boolean).join(' · ')}<br>{ev.venue}{ev.address ? `, ${ev.address}` : ''}, {ev.city}</p>
 {ev.highlights && <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4F47">{ev.highlights}</p>}
-{ev.deal && <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4F47"><strong style="color: #14231C">{ev.deal.split(':')[0]}:</strong>{ev.deal.slice(ev.deal.indexOf(':') + 1)}</p>}
 <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4A5A52">{ev.description}</p>
 <div style="margin-top: 6px"><a href={ev.rsvp || '#rsvp'} {...(ev.rsvp ? {} : { 'data-rsvp-open': '' })} class="btn-gold" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; background: #FFB71B; color: #14231C; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 2px">RSVP</a></div>
 </div>
 </article>
-<aside aria-labelledby="ev-more-h" style="flex: 2 1 0; min-width: 0; background: #F7F4EC; border-radius: 4px; padding: 24px 28px 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25)">
+<aside aria-labelledby="ev-more-h" style=" min-width: 0; background: #F7F4EC; border-radius: 4px; padding: 24px 28px 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25)">
 <h3 id="ev-more-h" style="margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #185640">Also coming up</h3>
-<ul style="list-style: none; margin: 0; padding: 0">
+<ul class="ev-more-list" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px">
 {(site.upcomingEvents || []).map((u) => (
 <li style="display: flex; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(20,35,28,.14)">
 <div style="flex: 0 0 64px; height: 64px; background: #185640; color: #FAFAFA; border-radius: 3px; display: flex; flex-direction: column; align-items: center; justify-content: center">{u.month && <span style="font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase">{u.month}</span>}<span style={`font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: ${u.month ? 28 : 24}px; font-weight: 700; line-height: 1`}>{u.day}</span></div>

@@ -17,6 +17,7 @@ a[style*="color: #FFB71B"]:not([class*="btn"]):not(.pill):not(.chip):not([style*
 .hero-photo{background:#0F3A2B}
 .hero-art{background:#14231C url(/assets/hero-studio.webp) center 95%/118% auto no-repeat}
 @container (min-width: 1500px){.hero-art{background-size:cover;background-position:center 62%}}
+.ev-photo.has-poster{flex:0 0 420px!important;min-height:525px!important}
 .events-photo{background:#185640 url(/assets/greenseattle-web.webp) center 75%/cover no-repeat}
 .btn-gold:hover{background:#FFC94D!important}
 .btn-line:hover{background:#14231C!important;color:#F4EEDF!important;border-color:#14231C!important}
@@ -42,6 +43,8 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #FFB71B;outli
 @container (max-width: 760px){
 .partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 .ev-photo{flex:none!important;min-height:0!important;aspect-ratio:2 / 3}
+.ev-photo.has-poster{width:100%;aspect-ratio:4 / 5;min-height:0!important;flex:none!important}
+.ev-more-list{grid-template-columns:minmax(0,1fr)!important}
 .partner-grid > a{height:104px!important}
 .evbar{flex-wrap:nowrap!important;justify-content:space-between!important;text-align:left!important;gap:10px!important;padding:10px 16px!important}
 .evbar-title{order:1;font-size:min(13px,3.4cqw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
