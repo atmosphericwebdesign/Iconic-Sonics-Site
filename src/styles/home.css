@@ -18,6 +18,8 @@ a[style*="color: #FFB71B"]:not([class*="btn"]):not(.pill):not(.chip):not([style*
 .hero-art{background:#14231C url(/assets/hero-studio.webp) center 95%/118% auto no-repeat}
 @container (min-width: 1500px){.hero-art{background-size:cover;background-position:center 62%}}
 .ev-photo.has-poster{flex:0 0 456px!important;min-height:570px!important}
+.ev-more-btn{display:none}
+.ev-more-close{display:none}
 .events-photo{background:#185640 url(/assets/greenseattle-web.webp) center 75%/cover no-repeat}
 .btn-gold:hover{background:#FFC94D!important}
 .btn-line:hover{background:#14231C!important;color:#F4EEDF!important;border-color:#14231C!important}
@@ -45,6 +47,14 @@ input:focus,button:focus-visible,a:focus-visible{outline:3px solid #FFB71B;outli
 .ev-photo{flex:none!important;min-height:0!important;aspect-ratio:2 / 3}
 .ev-photo.has-poster{width:100%;aspect-ratio:4 / 5;min-height:0!important;flex:none!important}
 .ev-more-list{grid-template-columns:minmax(0,1fr)!important}
+.ev-more-btn{display:inline-flex!important;align-items:center;gap:6px;align-self:flex-start;min-height:40px;font-weight:600;font-size:15px;color:#185640;cursor:pointer;user-select:none}
+.ev-more-btn svg{transition:transform .2s}
+.ev-body{display:none!important}
+.ev-more-toggle:checked ~ .ev-body{display:flex!important}
+.ev-more-toggle:checked ~ .ev-more-btn .ev-more-open{display:none}
+.ev-more-toggle:checked ~ .ev-more-btn .ev-more-close{display:inline}
+.ev-more-toggle:checked ~ .ev-more-btn svg{transform:rotate(180deg)}
+
 .ev-presenters{flex:1 1 100%;margin-top:4px}
 .partner-grid > a{height:104px!important}
 .evbar{flex-wrap:nowrap!important;justify-content:space-between!important;text-align:left!important;gap:10px!important;padding:10px 16px!important}
