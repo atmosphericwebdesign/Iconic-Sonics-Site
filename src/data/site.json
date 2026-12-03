@@ -5,7 +5,7 @@
   "description": "Iconic Sonics is the podcast and media home for Seattle Sonics fans: episodes, videos, legendary guests and original stories, all in service of bringing the Sonics back to Seattle.",
   "eventBar": {
     "date": "December 11",
-    "title": "The Iconic Sonics Holiday Gathering",
+    "title": "Bring Back Our Sonics at Queen Anne Beerhall",
     "href": "/#events"
   },
   "featuredEpisode": null,
@@ -30,10 +30,15 @@
   "event": {
     "date": "2026-12-11",
     "dateShort": "Dec 11",
-    "title": "The Iconic Sonics Holiday Gathering",
+    "day": "Fri",
     "time": "5 to 7 PM",
-    "venue": "Queen Anne Beer Hall",
+    "kicker": "No-Li Big Juicy IPA x Queen Anne Beerhall Party",
+    "title": "Bring Back Our Sonics",
+    "venue": "Queen Anne Beerhall",
+    "address": "203 W Thomas St",
     "city": "Seattle",
+    "highlights": "Special guest appearances, Sonics trivia, giveaways and classic Sonics on the big screen.",
+    "deal": "Big Juicy x3: burger, pint and glass. The glass is yours to keep.",
     "description": "With support from Swinomish Casino & Lodge, Thunder Road Guitars and others, this is an iconic holiday gathering for Seattle SuperSonics fans young and old. The Lenny Wilkens Foundation is our charity champion for the night.",
     "rsvp": "",
     "presentedBy": [

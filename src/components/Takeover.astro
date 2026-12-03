@@ -95,7 +95,7 @@ html.tk-lock{overflow:hidden}
   if (!force && s && (s.joined || Date.now() - s.t < DAYS * 864e5)) return;
   var card = el.querySelector('.tk-media'), opened = false, last = null, timer;
   function open() {
-    if (opened) return; opened = true;
+    if (opened || document.documentElement.classList.contains('tk-lock')) return; opened = true;
     window.removeEventListener('scroll', onScroll);
     clearTimeout(timer);
     card.style.backgroundImage = 'url(' + card.getAttribute('data-bg') + ')';

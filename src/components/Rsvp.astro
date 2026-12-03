@@ -1,0 +1,108 @@
+---
+import site from '../data/site.json';
+const ev = site.event;
+const when = [ev.day, ev.dateShort, ev.time].filter(Boolean).join(' · ');
+const where = [ev.venue, ev.address, ev.city].filter(Boolean).join(', ');
+---
+<!-- Event RSVP: every RSVP is also an email signup. Open with any element that has data-rsvp-open, or link to /#rsvp. -->
+<div id="rsvp" class="tk tk--split rs" data-done={`You're on the list. See you ${ev.dateShort}!`} role="dialog" aria-modal="true" aria-labelledby="rs-h" hidden>
+<div class="tk-scrim" data-rs-close></div>
+<div class="tk-card">
+<div class="tk-media rs-media" aria-hidden="true" data-bg={ev.image || ''}></div>
+<button type="button" class="tk-x" data-rs-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div class="tk-body">
+<p class="rs-eyebrow">RSVP · {when}</p>
+<h2 id="rs-h" class="tk-h rs-h">{ev.title}</h2>
+<p class="tk-sub">{where}</p>
+<form id="rs-form" class="rs-form" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value={site.web3formsKey}>
+<input type="hidden" name="subject" value={`RSVP: ${ev.title} (${ev.dateShort})`}>
+<input type="hidden" name="from_name" value="Iconic Sonics website">
+<input type="hidden" name="form" value="Event RSVP">
+<input type="hidden" name="event" value={`${ev.title}, ${when}, ${where}`}>
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
+<label class="rs-field"><span>Email</span><input id="rs-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+<div class="rs-row">
+<label class="rs-field"><span>Name <em>(optional)</em></span><input name="name" type="text" autocomplete="name" placeholder="Your name"></label>
+<label class="rs-field rs-party"><span>Party size</span><select name="party_size">{[1, 2, 3, 4, 5, 6].map((n) => <option value={n}>{n}</option>)}<option value="7+">7+</option></select></label>
+</div>
+<label class="rs-check"><input type="checkbox" name="join_community" value="Yes" checked><span>Also send me Iconic Sonics episodes, news and event invites</span></label>
+<button type="submit" class="btn-gold">I'll be there</button>
+</form>
+<p id="rs-status" class="tk-status" role="status" aria-live="polite">Your RSVP helps us plan the night.</p>
+</div>
+</div>
+</div>
+<style is:inline>
+.rs .tk-card{width:min(940px,100%)}
+.rs .tk-media{background-color:#113A2C;background-size:contain;background-position:center top}
+.rs .tk-media::after{display:none}
+.rs .tk-body{padding:40px 40px 26px;gap:12px}
+.rs-eyebrow{margin:0;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FFB71B}
+.rs .rs-h{font-size:46px}
+.rs .tk-sub{font-size:14px}
+.rs-form{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.rs-row{display:flex;gap:10px}
+.rs-row .rs-field:first-child{flex:1 1 auto;min-width:0}
+.rs-party{flex:0 0 104px}
+.rs-field{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;letter-spacing:.02em;color:rgba(247,244,236,.85)}
+.rs-field em{font-style:normal;font-weight:400;color:rgba(247,244,236,.6)}
+.rs-field input,.rs-field select{height:48px;box-sizing:border-box;border:0;border-radius:3px;padding:0 14px;font-size:16px;font-family:inherit;background:#F7F4EC;color:#14231C;width:100%}
+.rs-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:rgba(247,244,236,.86);cursor:pointer}
+.rs-check input{margin:2px 0 0;width:18px;height:18px;flex:0 0 18px;accent-color:#FFB71B}
+.rs-form button{height:52px;border:0;border-radius:3px;background:#FFB71B;color:#14231C;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase;font-family:inherit;cursor:pointer}
+.rs.is-done .rs-form{display:none}
+.rs.is-done .tk-status{font-size:16px;font-weight:600;color:#FFB71B}
+@media (max-width:760px){
+.rs .tk-media{height:min(30vh,240px)}
+.rs .tk-body{padding:18px 22px 18px}
+.rs .rs-h{font-size:36px}
+}
+</style>
+<script is:inline>
+(function () {
+  var el = document.getElementById('rsvp');
+  if (!el) return;
+  var media = el.querySelector('.rs-media'), last = null;
+  function open(e) {
+    if (e) e.preventDefault();
+    if (!el.hidden) return;
+    if (media.getAttribute('data-bg')) media.style.backgroundImage = 'url(' + media.getAttribute('data-bg') + ')';
+    last = document.activeElement;
+    el.hidden = false;
+    document.documentElement.classList.add('tk-lock');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add('is-open'); }); });
+    setTimeout(function () { var i = document.getElementById('rs-email'); if (i && window.matchMedia('(min-width: 761px)').matches) i.focus(); }, 350);
+  }
+  function close() {
+    el.classList.remove('is-open');
+    document.documentElement.classList.remove('tk-lock');
+    if (location.hash === '#rsvp') history.replaceState(null, '', location.pathname + location.search);
+    setTimeout(function () { el.hidden = true; if (last && last.focus) last.focus(); }, 350);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-rsvp-open]');
+    if (t) return open(e);
+    if (!el.hidden && e.target.closest('[data-rs-close]')) close();
+  });
+  document.addEventListener('keydown', function (e) { if (!el.hidden && e.key === 'Escape') close(); });
+  var form = document.getElementById('rs-form'), status = document.getElementById('rs-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.access_key.value) { status.textContent = 'RSVPs are not connected yet.'; return; }
+    var btn = form.querySelector('button'); btn.disabled = true; status.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d.success) {
+          try { localStorage.setItem('is-takeover', JSON.stringify({ joined: true, t: Date.now() })); } catch (x) {}
+          el.classList.add('is-done');
+          status.textContent = el.getAttribute('data-done');
+        } else { status.textContent = 'Something went wrong. Please try again.'; }
+      })
+      .catch(function () { status.textContent = 'Something went wrong. Please try again.'; })
+      .finally(function () { btn.disabled = false; });
+  });
+  if (location.hash === '#rsvp') setTimeout(open, 300);
+})();
+</script>

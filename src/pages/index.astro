@@ -4,6 +4,7 @@ import EpisodeCard from '../components/EpisodeCard.astro';
 import GuestCard from '../components/GuestCard.astro';
 import VideoCard from '../components/VideoCard.astro';
 import Join from '../components/Join.astro';
+import Rsvp from '../components/Rsvp.astro';
 import { site, featured, episodes, guests, videos, partners, news, newsByline } from '../lib/content.js';
 const ev = site.event;
 const evPresenters = (ev.presentedBy || []).map((id) => partners.find((p) => p.id === id)).filter(Boolean);
@@ -128,10 +129,15 @@ const jsonLd = { '@type': 'PodcastSeries', name: 'Iconic Sonics', url: site.url,
 <div style="flex: 1.1 1 0; min-width: 0; padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
 {ev.image && <span style="align-self: flex-start; background: #FFB71B; color: #14231C; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 4px 8px; border-radius: 2px">Next up</span>}
 <span class="event-date" style="font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-weight: 900; font-size: 72px; line-height: 1; color: #185640">{ev.dateShort}</span>
+<div>
+{ev.kicker && <p style="margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #185640">{ev.kicker}</p>}
 <h3 style="margin: 0; font-family: Gobold, Impact, 'Arial Narrow', sans-serif; font-size: 30px; font-weight: 700; line-height: 1.1">{ev.title}</h3>
-<p style="margin: 0; font-size: 14px; font-weight: 600; color: #14231C">{ev.time} · {ev.venue}, {ev.city}</p>
-<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4F47">{ev.description}</p>
-<div style="margin-top: 6px"><a href={ev.rsvp || '#'} class="btn-gold" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; background: #FFB71B; color: #14231C; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 2px">RSVP</a></div>
+</div>
+<p style="margin: 0; font-size: 14px; font-weight: 600; line-height: 1.5; color: #14231C">{[ev.day, ev.time].filter(Boolean).join(' · ')}<br>{ev.venue}{ev.address ? `, ${ev.address}` : ''}, {ev.city}</p>
+{ev.highlights && <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4F47">{ev.highlights}</p>}
+{ev.deal && <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4F47"><strong style="color: #14231C">{ev.deal.split(':')[0]}:</strong>{ev.deal.slice(ev.deal.indexOf(':') + 1)}</p>}
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4A5A52">{ev.description}</p>
+<div style="margin-top: 6px"><a href={ev.rsvp || '#rsvp'} {...(ev.rsvp ? {} : { 'data-rsvp-open': '' })} class="btn-gold" style="display: inline-flex; align-items: center; height: 48px; padding: 0 24px; background: #FFB71B; color: #14231C; text-decoration: none; font-weight: 700; font-size: 14px; border-radius: 2px">RSVP</a></div>
 </div>
 </article>
 <aside aria-labelledby="ev-more-h" style="flex: 2 1 0; min-width: 0; background: #F7F4EC; border-radius: 4px; padding: 24px 28px 16px; box-shadow: 0 20px 50px rgba(0,0,0,.25)">
@@ -151,6 +157,7 @@ const jsonLd = { '@type': 'PodcastSeries', name: 'Iconic Sonics', url: site.url,
 </section>
 
 <Join />
+{!ev.rsvp && <Rsvp />}
 
 <!-- Partners -->
 <section id="partners" aria-labelledby="pt-h">
