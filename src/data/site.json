@@ -39,9 +39,27 @@
     "presentedBy": [
       "no-li",
       "hall-group"
-    ]
+    ],
+    "image": "/assets/event-dec11-poster.webp",
+    "imageAlt": "Bring Back Our Sonics: No-Li Big Juicy IPA x Queen Anne Beerhall party, Friday Dec 11, 5 to 7 PM"
   },
   "takeover": {
     "layout": "square"
-  }
+  },
+  "upcomingEvents": [
+    {
+      "month": "Feb",
+      "day": "25",
+      "title": "Seattle Sports Star of the Year Awards",
+      "detail": "Thursday, Feb 25, 2027",
+      "url": ""
+    },
+    {
+      "month": "",
+      "day": "TBD",
+      "title": "Live Iconic Sonics at Swinomish Casino & Lodge",
+      "detail": "Swinomish Casino & Lodge · Date to be announced",
+      "url": ""
+    }
+  ]
 }
