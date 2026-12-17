@@ -44,7 +44,7 @@ const graph = { '@context': 'https://schema.org', '@graph': [org, ...(jsonLd ? [
 <div class="evbar" style="padding: 10px 24px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: center; text-align: center">
 <span class="evbar-date" style="color: #FFB71B; font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase">{site.eventBar.date}</span>
 <span class="evbar-title">{site.eventBar.title}</span>
-<a class="evbar-link" href={site.eventBar.href} style="color: #FFB71B; font-weight: 600">Get details</a>
+<a class="evbar-link" href={site.eventBar.href} {...(site.eventBar.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})} style="color: #FFB71B; font-weight: 600">{site.eventBar.cta || 'Get details'}</a>
 </div>
 </div>
 

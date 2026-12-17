@@ -4,9 +4,10 @@
   "tagline": "Seattle's home for Sonics stories.",
   "description": "Iconic Sonics is the podcast and media home for Seattle Sonics fans: episodes, videos, legendary guests and original stories, all in service of bringing the Sonics back to Seattle.",
   "eventBar": {
-    "date": "December 11",
+    "date": "Event recap",
     "title": "Bring Back Our Sonics at Queen Anne Beerhall",
-    "href": "/#events"
+    "href": "https://photos.app.goo.gl/LJYePvmJMuqrB7mF6",
+    "cta": "View Photo Gallery"
   },
   "featuredEpisode": null,
   "showPlaceholders": true,
