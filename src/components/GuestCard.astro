@@ -3,7 +3,7 @@ import { episodesForGuest, site } from '../lib/content.js';
 const { guest, grain = 'legend-photo', size = 28 } = Astro.props;
 const eps = episodesForGuest(guest.name);
 const href = eps[0]?.href || '/episodes/';
-const listen = eps[0]?.number ? `Listen to Ep. ${eps[0].number}` : eps.length ? 'Listen to the episode' : site.showPlaceholders ? 'Listen to Ep. [##]' : '';
+const listen = eps.length ? 'Listen to the episode' : site.showPlaceholders ? 'Listen to Ep. [##]' : '';
 ---
 <a href={href} class="hl" data-category={guest.category} style="display: flex; flex-direction: column; gap: 8px; color: #F4EEDF">
 {guest.photo
